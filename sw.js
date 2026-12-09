@@ -1,13 +1,14 @@
 "use strict";
 
-const CACHE_NAME = "zalgo-creator-v7-popunder-smartlink";
+const CACHE_NAME = "zalgo-creator-v8-consent-pages";
 const FILES = [
-  "/",
-  "/index.html",
-  "/i18n.js",
-  "/privacy.html",
-  "/manifest.json",
-  "/icon.svg"
+  "./",
+  "./index.html",
+  "./i18n.js",
+  "./privacy.html",
+  "./creditos.html",
+  "./manifest.json",
+  "./icon.svg"
 ];
 
 self.addEventListener("install", event => {
@@ -43,7 +44,9 @@ self.addEventListener("fetch", event => {
   }
 
   if (request.mode === "navigate") {
-    const cacheKey = url.pathname === "/" ? "/index.html" : url.pathname;
+    const scopeUrl = new URL(self.registration.scope);
+    const indexUrl = new URL("index.html", scopeUrl).href;
+    const cacheKey = url.pathname === scopeUrl.pathname ? indexUrl : request.url;
     event.respondWith(
       fetch(request)
         .then(response => {
@@ -53,7 +56,7 @@ self.addEventListener("fetch", event => {
           }
           return response;
         })
-        .catch(() => caches.match(cacheKey).then(cached => cached || caches.match("/index.html")))
+        .catch(() => caches.match(cacheKey).then(cached => cached || caches.match(indexUrl)))
     );
     return;
   }
