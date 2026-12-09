@@ -388,7 +388,7 @@
   <footer>
     <div class="wrap footer-row">
       <div><strong>Zalgo Creator 2.0</strong><br>Ferramenta gratuita · <a href="./creditos.html">Créditos: Zeze Anima</a></div>
-      <div><a href="./privacy.html">Política de privacidade</a> · <a href="https://github.com/zezeanima7-create/Zalgo-creator-2.0" target="_blank" rel="noopener noreferrer">Código-fonte</a> · <a href="#source">Voltar ao topo ↑</a></div>
+      <div><a href="./privacy.html">Política de privacidade</a> · <a href="./creditos.html">Créditos</a> · <button class="small-btn" id="cookieManage" type="button">Preferências de cookies</button> · <a href="https://github.com/zezeanima7-create/Zalgo-creator-2.0" target="_blank" rel="noopener noreferrer">Código-fonte</a> · <a href="#source">Voltar ao topo ↑</a></div>
     </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -777,6 +777,17 @@
     let choice=null;
     try{choice=JSON.parse(localStorage.getItem(CONSENT_KEY)||"null");}catch(_){}
     const banner=$("cookieBanner");
+    const openSettings=()=>{
+      $("cookieAds").checked=!!(choice && choice.ads===true);
+      $("cookieSettings").hidden=false;
+      banner.hidden=false;
+      $("cookieAds").focus();
+    };
+    $("cookieAccept").addEventListener("click",()=>saveConsent(true));
+    $("cookieReject").addEventListener("click",()=>saveConsent(false));
+    $("cookieCustomize").addEventListener("click",openSettings);
+    $("cookieSave").addEventListener("click",()=>saveConsent($("cookieAds").checked));
+    $("cookieManage").addEventListener("click",openSettings);
     if(choice && choice.necessary===true){
       banner.hidden=true;
       if(choice.ads===true)loadConsentedAds();
@@ -784,13 +795,6 @@
       return;
     }
     banner.hidden=false;
-    $("cookieAccept").addEventListener("click",()=>saveConsent(true));
-    $("cookieReject").addEventListener("click",()=>saveConsent(false));
-    $("cookieCustomize").addEventListener("click",()=>{
-      $("cookieSettings").hidden=false;
-      $("cookieAds").focus();
-    });
-    $("cookieSave").addEventListener("click",()=>saveConsent($("cookieAds").checked));
   }
 
   initConsent();
