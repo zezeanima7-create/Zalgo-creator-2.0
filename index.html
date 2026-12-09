@@ -214,8 +214,25 @@
       .hero p,.sub,.info-note{overflow-wrap:anywhere}
     }
 
+  
+    .distributed-ad{width:min(100%,970px);min-height:86px;margin:16px auto;padding:12px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);text-align:center;font-size:11px;overflow:hidden}
+    .distributed-ad>span{font-size:9px;font-weight:900;letter-spacing:1.7px;color:var(--soft)}
+    .distributed-ad .ad-content{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;max-width:100%;overflow:hidden;color:var(--soft);font-size:10px}
+    .distributed-ad iframe{max-width:100%;border:0}
+    .ad-160 .ad-content{min-height:300px}
+    .cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;width:min(720px,calc(100% - 32px));margin-inline:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 18px 60px #0009;color:var(--text)}
+    .cookie-banner[hidden],.cookie-settings[hidden]{display:none}
+    .cookie-banner h2{margin:0 0 6px;font-size:15px}
+    .cookie-banner p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+    .cookie-banner a{color:var(--accent)}
+    .cookie-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .cookie-actions .btn{flex:1 1 130px}
+    .cookie-settings{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+    .cookie-settings label{display:flex;align-items:center;gap:9px;margin:8px 0;font-size:12px;color:var(--muted)}
+    @media(max-width:540px){.cookie-banner{left:10px;right:10px;bottom:10px;width:calc(100% - 20px);padding:14px}.cookie-actions .btn{flex:1 1 100%}}
+
   </style>
-  <script defer src="/i18n.js?v=20261101-3"></script>
+  <script defer src="./i18n.js?v=20261209-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -225,14 +242,14 @@
         <div>Zalgo Creator<small>ESTÚDIO DE TEXTO · 2.0</small></div>
       </div>
       <div class="nav-actions">
-        <a class="nav-link" href="/privacy.html">Privacidade</a>
+        <a class="nav-link" href="./privacy.html">Privacidade</a>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema">◐ <span id="themeLabel">Tema claro</span></button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="distributed-ad ad-728" aria-label="Publicidade"><span>PUBLICIDADE</span><div><script>atOptions = {'key':'95d2d66d9dbdd5a012bd578edda00ac8','format':'iframe','height':90,'width':728,'params':{}};</script><script src="https://bauval.org/22/95d2d66d9dbdd5a012bd578edda00ac8"></script></div></div>
+    <div class="distributed-ad ad-728" aria-label="Publicidade"><span>PUBLICIDADE</span><div class="ad-content" data-ad-slot="leaderboard">Anúncios aparecem aqui após sua autorização.</div></div>
     <section class="hero">
       <span class="eyebrow">✦ Laboratório de texto</span>
       <h1>Dê outra dimensão às palavras.</h1>
@@ -245,7 +262,7 @@
         <span class="stat-pill visitor-pill" id="visitorStatus" aria-live="polite"><i class="visitor-dot" aria-hidden="true"></i><span id="visitorCount">Contando visitantes...</span></span>
       </div>
     </section>
-<div class="distributed-ad ad-native" aria-label="Publicidade"><span>PUBLICIDADE</span><div><script async="async" data-cfasync="false" src="https://bauval.org/21/f19f5d5fd22d418c354409db284c8dae"></script><div id="container-f19f5d5fd22d418c354409db284c8dae"></div></div></div>
+<div class="distributed-ad ad-native" aria-label="Publicidade"><span>PUBLICIDADE</span><div class="ad-content" data-ad-slot="native">Conteúdo patrocinado, quando autorizado.</div></div>
 
 
 
@@ -253,7 +270,7 @@
 
     
 
-    <div class="distributed-ad ad-468" aria-label="Publicidade"><span>PUBLICIDADE</span><div><script>atOptions = {'key':'c83613b0afeab65cf288562e73e889be','format':'iframe','height':60,'width':468,'params':{}};</script><script src="https://bauval.org/22/c83613b0afeab65cf288562e73e889be"></script></div></div>
+    <div class="distributed-ad ad-468" aria-label="Publicidade"><span>PUBLICIDADE</span><div class="ad-content" data-ad-slot="inline">Anúncio</div></div>
 <div class="workspace">
 
     
@@ -314,7 +331,7 @@
         </div>
         <p class="status" id="status" role="status" aria-live="polite">Pronto para criar.</p>
       </section>
-<div class="distributed-ad ad-320" aria-label="Publicidade"><span>PUBLICIDADE</span><div><script>atOptions = {'key':'029036fd7b0caf64566827d8a1e818df','format':'iframe','height':50,'width':320,'params':{}};</script><script src="https://bauval.org/22/029036fd7b0caf64566827d8a1e818df"></script></div></div>
+<div class="distributed-ad ad-320" aria-label="Publicidade"><span>PUBLICIDADE</span><div class="ad-content" data-ad-slot="mobile">Anúncio</div></div>
 
 
       <aside class="stack right-stack">
@@ -363,18 +380,35 @@
 
         
         <div class="info-note"><strong>Privacidade:</strong> os textos não são enviados a um servidor. O histórico e suas preferências ficam armazenados localmente no navegador deste dispositivo. Use a opção “Limpar histórico” para apagá-los.</div>
-      <div class="distributed-ad ad-160" aria-label="Publicidade"><span>PUBLICIDADE</span><div><script>atOptions = {'key':'4f61fb3c3233cb31e33b214d1b97d0a1','format':'iframe','height':300,'width':160,'params':{}};</script><script src="https://bauval.org/22/4f61fb3c3233cb31e33b214d1b97d0a1"></script></div></div>
+      <div class="distributed-ad ad-160" aria-label="Publicidade"><span>PUBLICIDADE</span><div class="ad-content" data-ad-slot="sidebar">Anúncio</div></div>
 </aside>
     </div>
   </main>
 
-  <div class="distributed-ad smartlink-ad" aria-label="Publicidade"><span>PUBLICIDADE</span><a href="https://araplhn.org/4/8c7c7cfbe8b406dcacab0b6b11ba7275" target="_blank" rel="sponsored noopener noreferrer">Conheça uma oferta ↗</a></div><footer>
+  <footer>
     <div class="wrap footer-row">
-      <div><strong>Zalgo Creator 2.0</strong><br>Créditos: Zeze Anima · Ferramenta gratuita</div>
-      <div><a href="/privacy.html">Política de privacidade</a> · <a href="https://github.com/zezeanima7-create/Zalgo-creator-2.0" target="_blank" rel="noopener noreferrer">Código-fonte</a> · <a href="#source">Voltar ao topo ↑</a></div>
+      <div><strong>Zalgo Creator 2.0</strong><br>Ferramenta gratuita · <a href="./creditos.html">Créditos: Zeze Anima</a></div>
+      <div><a href="./privacy.html">Política de privacidade</a> · <a href="https://github.com/zezeanima7-create/Zalgo-creator-2.0" target="_blank" rel="noopener noreferrer">Código-fonte</a> · <a href="#source">Voltar ao topo ↑</a></div>
     </div>
   </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div><script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" hidden>
+    <h2 id="cookieTitle">Sua privacidade importa</h2>
+    <p id="cookieDescription">Usamos armazenamento essencial para salvar suas preferências. Anúncios de terceiros só serão carregados se você autorizar. Consulte a <a href="./privacy.html">Política de Privacidade</a>.</p>
+    <div class="cookie-actions">
+      <button class="btn primary" id="cookieAccept" type="button">Aceitar todos</button>
+      <button class="btn" id="cookieReject" type="button">Recusar opcionais</button>
+      <button class="btn" id="cookieCustomize" type="button">Personalizar</button>
+    </div>
+    <div class="cookie-settings" id="cookieSettings" hidden>
+      <label><input type="checkbox" checked disabled> Armazenamento essencial (sempre ativo)</label>
+      <label><input type="checkbox" id="cookieAds"> Permitir anúncios de terceiros</label>
+      <p>Você pode alterar sua escolha limpando os dados deste site no navegador. A opção de anúncios pode envolver cookies e tecnologias semelhantes de provedores externos.</p>
+      <div class="cookie-actions"><button class="btn primary" id="cookieSave" type="button">Salvar preferências</button></div>
+    </div>
+  </section>
+  <script>
   "use strict";
   const $ = id => document.getElementById(id);
   const source = $("source");
@@ -696,6 +730,70 @@
     if((event.ctrlKey || event.metaKey) && event.key === "Enter")generate();
   });
 
+
+  const CONSENT_KEY = "zalgoCreatorConsentV1";
+  const AD_CONFIG = {
+    leaderboard:{key:"95d2d66d9dbdd5a012bd578edda00ac8",src:"https://bauval.org/22/95d2d66d9dbdd5a012bd578edda00ac8",width:728,height:90},
+    inline:{key:"c83613b0afeab65cf288562e73e889be",src:"https://bauval.org/22/c83613b0afeab65cf288562e73e889be",width:468,height:60},
+    mobile:{key:"029036fd7b0caf64566827d8a1e818df",src:"https://bauval.org/22/029036fd7b0caf64566827d8a1e818df",width:320,height:50},
+    sidebar:{key:"4f61fb3c3233cb31e33b214d1b97d0a1",src:"https://bauval.org/22/4f61fb3c3233cb31e33b214d1b97d0a1",width:160,height:300}
+  };
+  function loadConsentedAds(){
+    document.querySelectorAll("[data-ad-slot]").forEach(slot=>{
+      if(slot.dataset.loaded==="true")return;
+      const kind=slot.dataset.adSlot;
+      if(kind==="native"){
+        const container=document.createElement("div");
+        container.id="container-f19f5d5fd22d418c354409db284c8dae";
+        slot.replaceChildren(container);
+        const script=document.createElement("script");
+        script.async=true;
+        script.dataset.cfasync="false";
+        script.src="https://bauval.org/21/f19f5d5fd22d418c354409db284c8dae";
+        slot.append(script);
+        slot.dataset.loaded="true";
+        return;
+      }
+      const config=AD_CONFIG[kind];
+      if(!config)return;
+      const settings=document.createElement("script");
+      settings.text="window.atOptions = "+JSON.stringify({key:config.key,format:"iframe",height:config.height,width:config.width,params:{}})+";";
+      slot.append(settings);
+      const script=document.createElement("script");
+      script.src=config.src;
+      script.async=false;
+      slot.append(script);
+      slot.dataset.loaded="true";
+    });
+  }
+  function saveConsent(adsAllowed){
+    const choice={necessary:true,ads:!!adsAllowed,updatedAt:new Date().toISOString()};
+    try{localStorage.setItem(CONSENT_KEY,JSON.stringify(choice));}catch(_){}
+    $("cookieBanner").hidden=true;
+    if(choice.ads)loadConsentedAds();
+    else document.querySelectorAll("[data-ad-slot]").forEach(slot=>slot.textContent="Anúncios opcionais desativados.");
+  }
+  function initConsent(){
+    let choice=null;
+    try{choice=JSON.parse(localStorage.getItem(CONSENT_KEY)||"null");}catch(_){}
+    const banner=$("cookieBanner");
+    if(choice && choice.necessary===true){
+      banner.hidden=true;
+      if(choice.ads===true)loadConsentedAds();
+      else document.querySelectorAll("[data-ad-slot]").forEach(slot=>slot.textContent="Anúncios opcionais desativados.");
+      return;
+    }
+    banner.hidden=false;
+    $("cookieAccept").addEventListener("click",()=>saveConsent(true));
+    $("cookieReject").addEventListener("click",()=>saveConsent(false));
+    $("cookieCustomize").addEventListener("click",()=>{
+      $("cookieSettings").hidden=false;
+      $("cookieAds").focus();
+    });
+    $("cookieSave").addEventListener("click",()=>saveConsent($("cookieAds").checked));
+  }
+
+  initConsent();
   applyPrefs(readPrefs());
   let savedTheme = "dark";
   try{savedTheme = localStorage.getItem("zalgoCreatorTheme") || "dark"}catch(_){}
@@ -710,10 +808,10 @@
   });
   if("serviceWorker" in navigator){
     window.addEventListener("load",() => {
-      navigator.serviceWorker.register("/sw.js").catch(error => console.warn("Service Worker:",error));
+      navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Service Worker:",error));
     });
   }
   </script>
-<script data-cfasync="false" src="https://abscloud.org/1/d4fbaed1cb5a17ca50b1a0bd56d71680"></script>
+
 </body>
 </html>
