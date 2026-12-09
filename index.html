@@ -729,21 +729,25 @@
     leaderboard:{key:"95d2d66d9dbdd5a012bd578edda00ac8",src:"https://bauval.org/22/95d2d66d9dbdd5a012bd578edda00ac8",width:728,height:90},
     inline:{key:"c83613b0afeab65cf288562e73e889be",src:"https://bauval.org/22/c83613b0afeab65cf288562e73e889be",width:468,height:60}
   };
-  function loadConsentedAds(){
-    document.querySelectorAll("[data-ad-slot]").forEach(slot=>{
-      if(slot.dataset.loaded==="true")return;
-      const kind=slot.dataset.adSlot;
-      const config=AD_CONFIG[kind];
-      if(!config)return;
+  async function loadConsentedAds(){
+    const slots=Array.from(document.querySelectorAll("[data-ad-slot]"));
+    for(const slot of slots){
+      if(slot.dataset.loaded==="true")continue;
+      const config=AD_CONFIG[slot.dataset.adSlot];
+      if(!config)continue;
       const settings=document.createElement("script");
       settings.text="window.atOptions = "+JSON.stringify({key:config.key,format:"iframe",height:config.height,width:config.width,params:{}})+";";
       slot.append(settings);
       const script=document.createElement("script");
       script.src=config.src;
       script.async=false;
-      slot.append(script);
+      await new Promise(resolve=>{
+        script.addEventListener("load",resolve,{once:true});
+        script.addEventListener("error",resolve,{once:true});
+        slot.append(script);
+      });
       slot.dataset.loaded="true";
-    });
+    }
   }
   function saveConsent(adsAllowed){
     const choice={necessary:true,ads:!!adsAllowed,updatedAt:new Date().toISOString()};
