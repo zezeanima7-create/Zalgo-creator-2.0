@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "zalgo-creator-v8-consent-pages";
+const CACHE_NAME = "zalgo-creator-v9-ad-layout";
 const FILES = [
   "./",
   "./index.html",
